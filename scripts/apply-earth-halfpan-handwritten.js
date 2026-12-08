@@ -68,23 +68,16 @@ Here's the twist: this is not cave PBr7. PBr25 (benzimidazolone brown) is a mode
 Dual advice: if burnt sienna already lives in the kit, Dragon's Blood is optional character, not a missing role — keep it when the swatch makes you grin. Shopping tip: don't buy it thinking you're getting medieval resin; you're getting a contemporary brown with a legendary nickname.`,
     ace_history: `Historical dragon's blood was tree resin from Asia, used in varnish and manuscript borders — expensive red-brown romance. MaimeriBlu keeps the name and uses PBr25, a modern benzimidazolone brown: lightfast warm brown chemistry wearing a myth.`,
   },
-  "sch-hp-679-raw-umber": {
-    temp_role: "Cool earth · Espresso / green-brown · quiet darkener",
-    ace_note: `Cool earth anchor — tree trunks, shadows, and mixing neutrals without going black.
-
-This is the temperature opposite of burnt sienna: cool, slightly green-brown, the brown that makes winter paths and furniture in the shade. With ultramarine → icy slate greys; with greens → deep pine, not autumn ochre. Tint strength is often polite — you can sneak it into a mix to lower chroma without detonating the hue.
-
-Dual advice: never "swap in" for burnt sienna in a recipe and expect the same painting. If you only keep one umber, ask: do I paint more warm land (sienna) or more cool shade (raw umber)? Portraits usually want sienna first; forests often want raw.`,
-    ace_history: `Raw umber is unroasted iron earth; manganese in classic umbers pulls the cool green undertone. Used for shadows since classical drawing culture — the brown that behaves like a soft black with a passport.`,
-  },
   "sch-hp-667-raw-umber": {
-    temp_role: "Cool earth · Soil-memory umber · granulating bark",
-    ace_note: `Quiet dirt-and-bark brown — cool enough to shadow greens, warm enough for tree trunks. Granulates like it remembers soil.
+    temp_role: "Light earth brown · Natural iron earth (PY43) · granulating landscape brown · not cool manganese umber",
+    ace_note: `Light landscape brown — Schmincke's raw umber is a pale earth, not a cool espresso.
 
-Same cool earth role as 679, different manners: this grind leans sedimentary — bark furrows, dirt paths with grit, mid-darks that texture instead of lying flat. If 679 is the smooth espresso shadow, 667 is the handful of earth.
+Horadam 667, Umbra natur. The current chart lists PY43, natural earth, series 1, extremely lightfast, and marks it granulating. Schmincke's own sentence: a transparent light brown, the standard landscape brown. Shops file the same pan as semi-transparent and semi-staining. Older charts and a few retailers still print PBr7/PY43. Either way it is not classic raw umber. Classic raw umber is unburnt iron-manganese earth, the green-cool dark. This pan stays light and yellow-brown. The cool pine shadow lives in a different brown.
 
-Dual advice: two raw umbers in one small kit is almost always redundant. Swatch 667 vs 679 side by side; keep the texture you love, leave the other in the studio drawer. Role = one seat.`,
-    ace_history: `Still raw umber / PBr7 unroasted earth — cool, manganese-leaning brown. The difference is grind and granulation personality, not a different pigment fairy tale.`,
+Play lab: one juicy wash on cold-press, and leave it. Grit should flock like soil, and the dry wash should stay lighter and warmer than a burnt umber. With ultramarine it goes toward stone grey, not slate-black.
+
+Dual advice: half-pan + full pan = one color, two faucets. Schmincke does not make a second raw-umber number beside this one. If yellow raw ochre 656 is already in the tin, swatch them once — both can be natural PY43, and ochre is the yellow field while 667 is the light brown. One light earth brown is enough.`,
+    ace_history: `Classic raw umber was unburnt iron earth with manganese, the cool brown in old drawings. Schmincke kept the name Umbra natur and filled 667 with natural yellow-ochre earth. Current chart: PY43. Their older line called it an imitation of the former earth pigment. The granulation mark is the mineral showing up. The romance is the old name; the pan is the light brown.`,
   },
   "sch-hp-672-van-dyck-brown": {
     temp_role: "Deep brown · Furniture / Old Master dark · earth + black",

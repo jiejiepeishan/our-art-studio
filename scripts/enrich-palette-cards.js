@@ -507,7 +507,7 @@ function main() {
   fs.writeFileSync(PALETTE_PATH, JSON.stringify(out, null, 2) + "\n", "utf8");
   console.log(`Enriched ${colors.length} colors → ${PALETTE_PATH}`);
   // Show a few samples
-  for (const id of ["ds-burnt-sienna", "sch-hp-679-raw-umber", "mg-107-hansa-yellow", "mg-176-scarlet-pyrrol", "mg-156-quin-rose"]) {
+  for (const id of ["ds-burnt-sienna", "sch-hp-667-raw-umber", "mg-107-hansa-yellow", "mg-176-scarlet-pyrrol", "mg-156-quin-rose"]) {
     const c = colors.find((x) => x.id === id);
     if (!c) continue;
     console.log("\n===", c.name_en, "===");

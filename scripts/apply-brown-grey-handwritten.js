@@ -13,11 +13,11 @@ const updates = {
       "Cool-warm natural umber · PBr7 landscape dark · granulating Aquazol backbone",
     ace_note: `Natural earth umber — dark, granulating, landscape backbone.
 
-Same raw umber seat as Schmincke half-pan raw umbers: cool-leaning dirt for trunks, soil, quiet darks without pure black. Natural + granulating = sediment on cold-press; Aquazol = snappy QoR handling vs Horadam cream. ◈ mixer for chromatic greys with blue.
+This is the classic PBr7 raw umber: cool-leaning dirt for trunks, soil, quiet darks without pure black. Natural + granulating = sediment on cold-press; Aquazol = snappy QoR handling vs Horadam cream. ◈ mixer for chromatic greys with blue.
 
-Play lab (granulation): Juicy wash on rough paper — umber flocks into bark and path grit. Don't over-stir. Compare once to Schmincke 679/667: keep one raw umber manners for the tin.
+Play lab (granulation): Juicy wash on rough paper — umber flocks into bark and path grit. Don't over-stir. Schmincke 667 wears the same English name and is a different paint: a light PY43 brown. Don't swap them in a recipe.
 
-Dual advice: one raw umber across earth + brown families. QoR if you live in Aquazol Earth set; Schmincke if the travel tin is already Horadam.`,
+Dual advice: one PBr7 raw umber. QoR if you live in the Aquazol Earth set. Horadam 667 if you wanted the light landscape brown, not this dark.`,
     ace_history: `Raw umber is unroasted iron earth (often manganese-cool). QoR packages it for contemporary landscape kits — workhorse, not mythology.`,
   },
   "sch-hp-668-green-umber": {

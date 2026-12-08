@@ -1,9 +1,9 @@
 {
   "studio_name": "Our Art Studio",
   "studio_name_zh": "我们的画室",
-  "updated": "2026-12-08-schmincke-667-full-pan",
+  "updated": "2026-12-08-schmincke-667-card",
   "source": "Our Art Studio — Jul 21 Pinax Extra photo · DS 2ml samples · Schmincke 486 full pan · M.Graham Azo Yellow · 260808 new colors photo haul (DS/QoR/Schmincke/WN/Holbein) · 2608 new colors haul (Holbein HPN/HWC, Horadam 337/Naturals, Liquid Earth, Akademie Icy) · 2026-10-10 order photo: Rublev 103 Lazurite half-pan, Rublev 204 Malachite full pan, Roman Szmal 376 Raspberry Red · 2026-10-16 A. Gallo half pans: 312 Icelandic Red Earth, 221 Notturno · 2026-10-26 Winsor & Newton Professional Field Pocket Set half pans: 890 Cadmium-Free Yellow, 901 Cadmium-Free Red, 004 Alizarin Crimson · 722 Winsor Lemon, 503 Permanent Sap Green · 2026-10-26 Old Holland Classic half pans: A244 Ultramarine Blue Deep, C145 Coral Orange, C136 Golden Barok Red, C24 Scheveningen Red Deep · 2026-12-08 Schmincke Horadam 667 Raw Umber full pan (same color as the half-pan)",
-  "color_count": 284,
+  "color_count": 283,
   "colors": [
     {
       "brand_traits": [
@@ -5230,30 +5230,6 @@
       ],
       "transparency": 2,
       "lightfastness": 1,
-      "granulating": false,
-      "staining": false,
-      "brand": "Schmincke",
-      "toxicity": "low",
-      "id": "sch-hp-679-raw-umber",
-      "code": "679",
-      "name_en": "Raw Umber",
-      "name_zh": "生赭褐",
-      "pigment": "PBr7",
-      "hex": "#6B5344",
-      "format": "half-pan",
-      "family": "earth",
-      "notes": "679 Umbra natur / raw umber. Half-pan 6 tin — label only, code from catalog.",
-      "ace_note": "Cool earth anchor — tree trunks, shadows, and mixing neutrals without going black.\n\nThis is the temperature opposite of burnt sienna: cool, slightly green-brown, the brown that makes winter paths and furniture in the shade. With ultramarine → icy slate greys; with greens → deep pine, not autumn ochre. Tint strength is often polite — you can sneak it into a mix to lower chroma without detonating the hue.\n\nDual advice: never \"swap in\" for burnt sienna in a recipe and expect the same painting. If you only keep one umber, ask: do I paint more warm land (sienna) or more cool shade (raw umber)? Portraits usually want sienna first; forests often want raw.",
-      "ace_history": "Raw umber is unroasted iron earth; manganese in classic umbers pulls the cool green undertone. Used for shadows since classical drawing culture — the brown that behaves like a soft black with a passport.",
-      "temp_role": "Cool earth · Espresso / green-brown · quiet darkener"
-    },
-    {
-      "brand_traits": [
-        "professional",
-        "horadam"
-      ],
-      "transparency": 2,
-      "lightfastness": 1,
       "granulating": true,
       "staining": false,
       "brand": "Schmincke",
@@ -6089,10 +6065,10 @@
         "horadam"
       ],
       "name_en": "Raw Umber",
-      "name_zh": "生赭褐",
+      "name_zh": "生褐",
       "code": "667",
-      "pigment": "PBr7",
-      "hex": "#6B5344",
+      "pigment": "PY43",
+      "hex": "#A07850",
       "family": "earth",
       "transparency": 2,
       "lightfastness": 1,
@@ -6100,12 +6076,12 @@
       "staining": false,
       "toxicity": "low",
       "format": "half-pan · full pan",
-      "notes": "Horadam 667 Raw Umber (PBr7). Confirmed studio pan code 667 (not 679). Added/corrected Jul 2026. Also studio format: full pan (Dec 2026 — planned buy, same color as this half-pan).",
-      "ace_note": "Quiet dirt-and-bark brown — cool enough to shadow greens, warm enough for tree trunks. Granulates like it remembers soil.\n\nSame cool earth role as 679, different manners: this grind leans sedimentary — bark furrows, dirt paths with grit, mid-darks that texture instead of lying flat. If 679 is the smooth espresso shadow, 667 is the handful of earth.\n\nDual advice: two raw umbers in one small kit is almost always redundant. Swatch 667 vs 679 side by side; keep the texture you love, leave the other in the studio drawer. Role = one seat. Half-pan + full pan = one color, two faucets — the full pan is volume of this 667, not a third umber.",
+      "notes": "Horadam 667 Umbra natur / Raw Umber. Current Schmincke chart: PY43 natural earth, series 1, extremely lightfast (HHHHH), granulating (G). Their line: transparent light brown, standard landscape color. Shops file it semi-transparent and semi-staining; older charts still print PBr7/PY43. Half-pan is in the home tin. Full pan added Dec 2026 (planned buy, same color). Schmincke does not make a second raw-umber number beside this one.",
+      "ace_note": "Light landscape brown — Schmincke's raw umber is a pale earth, not a cool espresso.\n\nHoradam 667, Umbra natur. The current chart lists PY43, natural earth, series 1, extremely lightfast, and marks it granulating. Schmincke's own sentence: a transparent light brown, the standard landscape brown. Shops file the same pan as semi-transparent and semi-staining. Older charts and a few retailers still print PBr7/PY43. Either way it is not classic raw umber. Classic raw umber is unburnt iron-manganese earth, the green-cool dark. This pan stays light and yellow-brown. The cool pine shadow lives in a different brown.\n\nPlay lab: one juicy wash on cold-press, and leave it. Grit should flock like soil, and the dry wash should stay lighter and warmer than a burnt umber. With ultramarine it goes toward stone grey, not slate-black.\n\nDual advice: half-pan + full pan = one color, two faucets. Schmincke does not make a second raw-umber number beside this one. If yellow raw ochre 656 is already in the tin, swatch them once — both can be natural PY43, and ochre is the yellow field while 667 is the light brown. One light earth brown is enough.",
       "mix_star": true,
-      "best_for": "Bark, cool earth neutrals with blue, and muted landscape mid-tones.",
-      "ace_history": "Still raw umber / PBr7 unroasted earth — cool, manganese-leaning brown. The difference is grind and granulation personality, not a different pigment fairy tale.",
-      "temp_role": "Cool earth · Soil-memory umber · granulating bark"
+      "best_for": "Light landscape browns, sunlit trunks, and paths that should stay warmer than a shadow umber.",
+      "ace_history": "Classic raw umber was unburnt iron earth with manganese, the cool brown in old drawings. Schmincke kept the name Umbra natur and filled 667 with natural yellow-ochre earth. Current chart: PY43. Their older line called it an imitation of the former earth pigment. The granulation mark is the mineral showing up. The romance is the old name; the pan is the light brown.",
+      "temp_role": "Light earth brown · Natural iron earth (PY43) · granulating landscape brown · not cool manganese umber"
     },
     {
       "id": "ds-034-french-ultramarine",
@@ -6763,7 +6739,7 @@
       "toxicity": "low",
       "mix_star": true,
       "notes": "QoR (Golden Artist Colors) Artist Watercolor 700455-3 Raw Umber (Natural) 5ml. Earth Colors set family. Studio batch 260808 photo.",
-      "ace_note": "Natural earth umber — dark, granulating, landscape backbone.\n\nSame raw umber seat as Schmincke half-pan raw umbers: cool-leaning dirt for trunks, soil, quiet darks without pure black. Natural + granulating = sediment on cold-press; Aquazol = snappy QoR handling vs Horadam cream. ◈ mixer for chromatic greys with blue.\n\nPlay lab (granulation): Juicy wash on rough paper — umber flocks into bark and path grit. Don't over-stir. Compare once to Schmincke 679/667: keep one raw umber manners for the tin.\n\nDual advice: one raw umber across earth + brown families. QoR if you live in Aquazol Earth set; Schmincke if the travel tin is already Horadam.",
+      "ace_note": "Natural earth umber — dark, granulating, landscape backbone.\n\nThis is the classic PBr7 raw umber: cool-leaning dirt for trunks, soil, quiet darks without pure black. Natural + granulating = sediment on cold-press; Aquazol = snappy QoR handling vs Horadam cream. ◈ mixer for chromatic greys with blue.\n\nPlay lab (granulation): Juicy wash on rough paper — umber flocks into bark and path grit. Don't over-stir. Schmincke 667 wears the same English name and is a different paint: a light PY43 brown. Don't swap them in a recipe.\n\nDual advice: one PBr7 raw umber. QoR if you live in the Aquazol Earth set. Horadam 667 if you wanted the light landscape brown, not this dark.",
       "best_for": "Studio earth kit work and clean modern mixes.",
       "ace_history": "Raw umber is unroasted iron earth (often manganese-cool). QoR packages it for contemporary landscape kits — workhorse, not mythology.",
       "temp_role": "Cool-warm natural umber · PBr7 landscape dark · granulating Aquazol backbone"
