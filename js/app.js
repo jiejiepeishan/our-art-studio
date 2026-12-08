@@ -35,7 +35,7 @@ const SYNC_BUNDLE_VERSION = StudioData.SYNC_BUNDLE_VERSION;
 /** Soft ceiling so a kit doesn’t grow forever; wells are added/removed on the fly */
 const KIT_SLOT_MAX = 36;
 /** Bump with sw.js CACHE (+ index chip) when shipping UI/data */
-const APP_VERSION = "167";
+const APP_VERSION = "168";
 
 /** Resolve assets for GitHub project pages and local server */
 function appBasePath() {
@@ -4085,6 +4085,7 @@ function renderMixPicker() {
 
 const FORMAT_PRIORITY = {
   "half-pan": 0,
+  "half-pan · full pan": 0,
   "full pan": 0,
   "single pan": 0,
   pan: 0,
