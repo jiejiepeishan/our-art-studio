@@ -1,0 +1,19 @@
+# MITNC-1.0 reserves text and data mining rights against Anthropic crawlers.
+# GitHub project pages are served under /our-art-studio/, and many crawlers
+# only read robots.txt at the domain root. This file still states the opt-out
+# for any host that serves this folder as the site root.
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /

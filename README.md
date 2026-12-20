@@ -1,15 +1,17 @@
 # Our Art Studio
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 Personal watercolor palette PWA — portfolio, Mix Lab, brand stories, offline-friendly.
 
-**License:** [MIT](./LICENSE) — free to use, copy, modify, and build your own studio from this code.
+**License:** [MITNC-1.0](./LICENSE) (MIT + NO CLAUDE). Everyone else may use, copy, modify, and sell this studio under MIT-style terms. Anthropic, PBC, and the parties named in the license are excluded, including their crawlers and training use. This is source-available, not an OSI open-source license. Copies already received under the earlier MIT license stay under MIT.
 
 ## Credits
 
 - **Studio & palette:** Peishan Li  
 - **Code collaboration:** built together with **Grok Build** (xAI) — architecture, Mix Lab, UI, palette tooling, and shipping help.
 
-If you fork this project, a nod in your README is appreciated but not required by the MIT license.
+If you fork this project, a nod in your README is appreciated. The license itself requires that the copyright notice and the NO CLAUDE exclusion travel with copies.
 
 ## What this is
 
