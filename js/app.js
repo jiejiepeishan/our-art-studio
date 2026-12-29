@@ -35,7 +35,7 @@ const SYNC_BUNDLE_VERSION = StudioData.SYNC_BUNDLE_VERSION;
 /** Soft ceiling so a kit doesn’t grow forever; wells are added/removed on the fly */
 const KIT_SLOT_MAX = 36;
 /** Bump with sw.js CACHE (+ index chip) when shipping UI/data */
-const APP_VERSION = "171";
+const APP_VERSION = "173";
 
 /** Resolve assets for GitHub project pages and local server */
 function appBasePath() {
@@ -395,26 +395,39 @@ function populateFamilyFormSelect() {
   }
 }
 
-/** Map free-text / legacy format strings onto the Add form dropdown */
-function mapFormatForForm(format) {
-  const f = (format || "").toLowerCase().trim();
-  if (!f) return "";
-  if (f === "sample" || f.includes("sample")) return "sample";
-  if (f === "tube" || f.includes("tube")) return "tube";
-  if (f === "half-pan" || f.includes("half-pan") || f.includes("half pan")) {
-    return "half-pan";
+/** Formats the Add form always offers. Keep the stored wording. */
+const FORMAT_FORM_OPTIONS = [
+  { value: "sample", label: "Sample" },
+  { value: "tube", label: "Tube" },
+  { value: "half-pan", label: "Half-pan" },
+  { value: "full pan", label: "Full pan" },
+  { value: "half-pan · full pan", label: "Half-pan · full pan" },
+  { value: "homemade", label: "Homemade" },
+];
+
+/**
+ * Put the card's real format on the form.
+ * A combined format such as "half-pan · full pan" must stay whole.
+ * Collapsing it to half-pan drops the full pan on the next save.
+ */
+function fillFormatFormSelect(format) {
+  const sel = $("#f-format");
+  if (!sel) return;
+  const wanted = (format || "").trim();
+  sel.innerHTML = '<option value="">—</option>';
+  FORMAT_FORM_OPTIONS.forEach((item) => {
+    const opt = document.createElement("option");
+    opt.value = item.value;
+    opt.textContent = item.label;
+    sel.appendChild(opt);
+  });
+  if (wanted && ![...sel.options].some((o) => o.value === wanted)) {
+    const opt = document.createElement("option");
+    opt.value = wanted;
+    opt.textContent = wanted;
+    sel.appendChild(opt);
   }
-  if (
-    f === "full pan" ||
-    f.includes("full pan") ||
-    f.includes("full-pan") ||
-    f === "single pan" ||
-    f.includes("single pan") ||
-    f === "pan"
-  ) {
-    return "full pan";
-  }
-  return "";
+  sel.value = wanted;
 }
 
 const FORMAT_FILTER_OPTIONS = [
@@ -882,7 +895,6 @@ function colorFromForm() {
     granulating: $("#f-granulating").checked,
     staining: $("#f-staining").checked,
     toxicity,
-    brand_traits: ["user"],
   };
   if (transparency) entry.transparency = Number(transparency);
   if (lightfastness) entry.lightfastness = Number(lightfastness);
@@ -898,11 +910,13 @@ function fillColorForm(c) {
     $("#color-form").reset();
     $("#f-hex-picker").value = "#888888";
     $("#f-toxicity").value = "low";
+    fillFormatFormSelect("");
     $("#add-form-title").textContent = "Add a new color";
     $("#add-form-hint").textContent =
       "Enter what’s on the tube or pan label. Saves on this device — great for new paints before they’re in the master list.";
     $("#color-form-submit").textContent = "Save color";
-    $("#color-form-cancel").hidden = true;
+    $("#color-form-cancel").hidden = false;
+    $("#color-form-cancel").textContent = "Cancel";
     updateFormSwatchPreview();
     return;
   }
@@ -915,7 +929,7 @@ function fillColorForm(c) {
   $("#f-hex").value = (c.hex || "#888888").toUpperCase();
   $("#f-hex-picker").value = normalizeHexForPicker(c.hex);
   populateFamilyFormSelect();
-  $("#f-format").value = mapFormatForForm(c.format);
+  fillFormatFormSelect(c.format);
   $("#f-size").value = c.size || "";
   const fam = (c.family || "").trim();
   if (fam && ![...$("#f-family").options].some((o) => o.value === fam)) {
@@ -939,6 +953,7 @@ function fillColorForm(c) {
   $("#color-form-submit").textContent = "Save changes";
   updateFormSwatchPreview();
   $("#color-form-cancel").hidden = false;
+  $("#color-form-cancel").textContent = "Cancel edit";
 }
 
 function normalizeHexForPicker(hex) {
@@ -1005,7 +1020,7 @@ function saveColorFromForm(e) {
   }
 
   const id = uniqueColorId(data.brand, data.name_en, data.code);
-  state.userData.added.push({ ...data, id, user_added: true });
+  state.userData.added.push({ ...data, id, user_added: true, brand_traits: ["user"] });
   persistPaletteChanges();
   showFormStatus(`Added “${data.name_en}” to your studio.`);
   showToast(`Added “${data.name_en}”`, { type: "ok" });
@@ -5089,9 +5104,10 @@ function bindEvents() {
   });
   $("#color-form")?.addEventListener("submit", saveColorFromForm);
   $("#color-form-cancel")?.addEventListener("click", () => {
+    const wasEditing = !!state.editingColorId;
     fillColorForm(null);
     clearFormStatus();
-    switchTab("palette");
+    switchTab(wasEditing ? "palette" : "more");
   });
   $("#f-hex-picker")?.addEventListener("input", () => {
     if ($("#f-hex")) $("#f-hex").value = $("#f-hex-picker").value.toUpperCase();

@@ -61,27 +61,115 @@ const Mixing = (() => {
   }
 
   function hslToHueName(h, s, l) {
-    if (s < 12) {
-      if (l < 25) return "near black";
-      if (l > 85) return "near white";
+    if (l < 14) return "near black";
+    if (l > 90 && s < 22) return "near white";
+    if (s < 16) {
+      if (l < 26) return "near black";
+      if (l > 84) return "near white";
       return "gray";
     }
-    const names = [
-      "red",
-      "orange",
-      "yellow",
-      "yellow-green",
-      "green",
-      "teal",
-      "cyan",
-      "blue",
-      "indigo",
-      "purple",
-      "violet",
-      "magenta",
-    ];
-    const idx = Math.round(h / 30) % 12;
-    return names[idx];
+    // Earth mixes sit in the yellow-orange band but read as brown or tan, not orange.
+    if (h >= 16 && h < 52 && s < 55 && l < 55) return l < 40 ? "brown" : "tan";
+    // A muted yellow-green is olive. Calling it yellow hides the green in the swatch.
+    if (h >= 52 && h < 82 && s < 48 && l < 62) return "olive";
+    if (h >= 78 && h < 150 && s < 30) return "sage";
+    if (h < 12 || h >= 348) return "red";
+    if (h < 18) return "red-orange";
+    if (h < 42) return "orange";
+    if (h < 54) return "yellow-orange";
+    if (h < 68) return "yellow";
+    if (h < 88) return "yellow-green";
+    if (h < 150) return "green";
+    if (h < 175) return "teal";
+    if (h < 200) return "cyan";
+    if (h < 250) return "blue";
+    if (h < 275) return "indigo";
+    if (h < 300) return "violet";
+    if (h < 328) return "purple";
+    return "magenta";
+  }
+
+  /** RGB 0–1 → RYB paint cube. Round-trips the studio swatches. */
+  function rgbToRyb(r, g, b) {
+    const white = Math.min(r, g, b);
+    r -= white;
+    g -= white;
+    b -= white;
+    const maxG = Math.max(r, g, b);
+    let y = Math.min(r, g);
+    r -= y;
+    g -= y;
+    if (b > 0 && g > 0) {
+      b /= 2;
+      g /= 2;
+    }
+    y += g;
+    b += g;
+    const maxY = Math.max(r, y, b);
+    if (maxY > 0) {
+      const n = maxG / maxY;
+      r *= n;
+      y *= n;
+      b *= n;
+    }
+    return [r + white, y + white, b + white];
+  }
+
+  function rybToRgb(r, y, b) {
+    const white = Math.min(r, y, b);
+    r -= white;
+    y -= white;
+    b -= white;
+    const maxY = Math.max(r, y, b);
+    let g = Math.min(y, b);
+    y -= g;
+    b -= g;
+    if (b > 0 && g > 0) {
+      b *= 2;
+      g *= 2;
+    }
+    r += y;
+    g += y;
+    const maxG = Math.max(r, g, b);
+    if (maxG > 0) {
+      const n = maxY / maxG;
+      r *= n;
+      g *= n;
+      b *= n;
+    }
+    return [r + white, g + white, b + white];
+  }
+
+  function hueGap(h1, h2) {
+    const d = Math.abs(h1 - h2);
+    return Math.min(d, 360 - d);
+  }
+
+  /**
+   * RGB averaging turns blue + yellow into khaki.
+   * Paint-wheel mixing is only used when the hues are far apart and both
+   * colors are chromatic, so red + yellow stays orange and white still tints.
+   */
+  function usePaintWheelMix(colorList) {
+    if (colorList.length < 2) return false;
+    const hsls = [];
+    for (const c of colorList) {
+      let hsl;
+      try {
+        hsl = hexToHsl(c.hex);
+      } catch {
+        return false;
+      }
+      if (hsl.s < 18 || hsl.l > 88 || hsl.l < 8) return false;
+      hsls.push(hsl);
+    }
+    let farthest = 0;
+    for (let i = 0; i < hsls.length; i++) {
+      for (let j = i + 1; j < hsls.length; j++) {
+        farthest = Math.max(farthest, hueGap(hsls[i].h, hsls[j].h));
+      }
+    }
+    return farthest >= 90;
   }
 
   function colorHueDist(c1, c2) {
@@ -389,20 +477,44 @@ const Mixing = (() => {
 
   function computeMix(colorList) {
     if (!colorList.length) return null;
+    let totalW = 0;
+    const weights = colorList.map((c) => {
+      const w = mixWeight(c);
+      totalW += w;
+      return w;
+    });
+
     let r = 0;
     let g = 0;
     let b = 0;
-    let totalW = 0;
-    for (const c of colorList) {
-      const w = mixWeight(c);
-      const rgb = hexToRgb(c.hex);
-      r += rgb.r * w;
-      g += rgb.g * w;
-      b += rgb.b * w;
-      totalW += w;
+    if (usePaintWheelMix(colorList)) {
+      let ry = 0;
+      let yy = 0;
+      let by = 0;
+      colorList.forEach((c, i) => {
+        const rgb = hexToRgb(c.hex);
+        const ryb = rgbToRyb(rgb.r / 255, rgb.g / 255, rgb.b / 255);
+        ry += ryb[0] * weights[i];
+        yy += ryb[1] * weights[i];
+        by += ryb[2] * weights[i];
+      });
+      const mixed = rybToRgb(ry / totalW, yy / totalW, by / totalW);
+      r = mixed[0] * 255;
+      g = mixed[1] * 255;
+      b = mixed[2] * 255;
+    } else {
+      for (let i = 0; i < colorList.length; i++) {
+        const rgb = hexToRgb(colorList[i].hex);
+        r += rgb.r * weights[i];
+        g += rgb.g * weights[i];
+        b += rgb.b * weights[i];
+      }
+      r /= totalW;
+      g /= totalW;
+      b /= totalW;
     }
-    const hex = rgbToHex(r / totalW, g / totalW, b / totalW);
-    const hsl = rgbToHsl(r / totalW, g / totalW, b / totalW);
+    const hex = rgbToHex(r, g, b);
+    const hsl = rgbToHsl(r, g, b);
     return {
       hex,
       hsl,
