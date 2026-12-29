@@ -19,7 +19,7 @@
         return;
       }
       // One-time: kill any service worker so a stuck SW cannot pin "Loading studio"
-      var FLAG = "oas-disable-sw-v171";
+      var FLAG = "oas-disable-sw-v172";
       try {
         if (sessionStorage.getItem(FLAG)) return;
         if (!("serviceWorker" in navigator)) {
@@ -53,7 +53,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
-  <link rel="stylesheet" href="css/style.css?v=171" />
+  <link rel="stylesheet" href="css/style.css?v=172" />
 </head>
 <body>
   <p id="stuck-hint" class="load-status" hidden>
@@ -90,7 +90,7 @@
     </div>
     <p class="studio-tagline">watercolor palette & mix lab</p>
     <p class="palette-meta" id="palette-meta"></p>
-    <button type="button" id="app-version-chip" class="version-chip" title="Tap to fetch the latest studio">v171</button>
+    <button type="button" id="app-version-chip" class="version-chip" title="Tap to fetch the latest studio">v172</button>
   </header>
 
   <aside class="caveats-banner" id="caveats-banner" aria-label="Studio notes">
@@ -626,6 +626,8 @@
                 <option value="tube">Tube</option>
                 <option value="half-pan">Half-pan</option>
                 <option value="full pan">Full pan</option>
+                <option value="half-pan · full pan">Half-pan · full pan</option>
+                <option value="homemade">Homemade</option>
               </select>
             </label>
           </div>
@@ -782,9 +784,9 @@
     </div>
   </dialog>
 
-  <script src="js/mixing.js?v=171" onerror="document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='Failed to load mixing.js';document.getElementById('load-status').hidden=true;"></script>
-  <script src="js/data.js?v=171" onerror="document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='Failed to load data.js';document.getElementById('load-status').hidden=true;"></script>
-  <script src="js/render.js?v=171" onerror="document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='Failed to load render.js';document.getElementById('load-status').hidden=true;"></script>
-  <script src="js/app.js?v=171" onerror="document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='Failed to load app.js';document.getElementById('load-status').hidden=true;"></script>
+  <script src="js/mixing.js?v=172" onerror="document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='Failed to load mixing.js';document.getElementById('load-status').hidden=true;"></script>
+  <script src="js/data.js?v=172" onerror="document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='Failed to load data.js';document.getElementById('load-status').hidden=true;"></script>
+  <script src="js/render.js?v=172" onerror="document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='Failed to load render.js';document.getElementById('load-status').hidden=true;"></script>
+  <script src="js/app.js?v=172" onerror="document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='Failed to load app.js';document.getElementById('load-status').hidden=true;"></script>
 </body>
 </html>
