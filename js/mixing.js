@@ -61,18 +61,31 @@ const Mixing = (() => {
   }
 
   function hslToHueName(h, s, l) {
-    if (l < 14) return "near black";
-    if (l > 90 && s < 22) return "near white";
-    if (s < 16) {
+    if (l < 12) return "near black";
+    if (l > 92 && s < 24) return "near white";
+    if (s < 12) {
       if (l < 26) return "near black";
       if (l > 84) return "near white";
       return "gray";
     }
-    // Earth mixes sit in the yellow-orange band but read as brown or tan, not orange.
-    if (h >= 16 && h < 52 && s < 55 && l < 55) return l < 40 ? "brown" : "tan";
+
+    // Lightness decides the purple family. A pale blue-violet is lavender,
+    // not indigo. Indigo is only the dark end of that hue.
+    if (h >= 235 && h < 345 && l >= 54 && s >= 14) {
+      if (h < 258) return "lavender";
+      if (h < 305) return l >= 66 ? "lavender" : "light purple";
+      if (h < 335) return l >= 64 ? "lilac" : "purple";
+      return "pink";
+    }
+    if (s < 16) return "gray";
+    if (h >= 230 && h < 268 && l < 40 && s >= 18) return "indigo";
+
+    // Yellow-gold earth mixes read as tan. A red mixed with yellow stays orange.
+    if (h >= 36 && h < 52 && s < 58 && l < 56) return l < 38 ? "brown" : "tan";
+    if (h >= 16 && h < 36 && s < 38 && l < 50) return l < 36 ? "brown" : "tan";
     // A muted yellow-green is olive. Calling it yellow hides the green in the swatch.
     if (h >= 52 && h < 82 && s < 48 && l < 62) return "olive";
-    if (h >= 78 && h < 150 && s < 30) return "sage";
+    if (h >= 78 && h < 150 && s < 28) return "sage";
     if (h < 12 || h >= 348) return "red";
     if (h < 18) return "red-orange";
     if (h < 42) return "orange";
@@ -82,10 +95,9 @@ const Mixing = (() => {
     if (h < 150) return "green";
     if (h < 175) return "teal";
     if (h < 200) return "cyan";
-    if (h < 250) return "blue";
-    if (h < 275) return "indigo";
-    if (h < 300) return "violet";
-    if (h < 328) return "purple";
+    if (h < 255) return "blue";
+    if (h < 290) return "violet";
+    if (h < 330) return "purple";
     return "magenta";
   }
 

@@ -35,7 +35,7 @@ const SYNC_BUNDLE_VERSION = StudioData.SYNC_BUNDLE_VERSION;
 /** Soft ceiling so a kit doesn’t grow forever; wells are added/removed on the fly */
 const KIT_SLOT_MAX = 36;
 /** Bump with sw.js CACHE (+ index chip) when shipping UI/data */
-const APP_VERSION = "173";
+const APP_VERSION = "174";
 
 /** Resolve assets for GitHub project pages and local server */
 function appBasePath() {
@@ -2712,20 +2712,20 @@ function studySubjectForHue(hueName, mixHex) {
       hard: "a warm path or fence post when matte",
     };
   }
+  if (/purple|violet|lilac|lavender|magenta|pink/.test(h) || (hue >= 255 && hue < 330)) {
+    return {
+      scene: "evening shadows on a wall",
+      wash: "a milk–cream shadow shape",
+      wet: "a warmer note into the wet shadow for reflected light",
+      hard: "a hard window edge when matte",
+    };
+  }
   if (/blue|cyan|indigo/.test(h) || (hue >= 185 && hue < 255)) {
     return {
       scene: "a sky-and-water scrap",
       wash: "a soft sky or distant water band",
       wet: "a slightly greener or greyer note into the wet edge for weather",
       hard: "a hard horizon or rooftop when dry",
-    };
-  }
-  if (/purple|violet|lilac|magenta/.test(h) || (hue >= 255 && hue < 320)) {
-    return {
-      scene: "evening shadows on a wall",
-      wash: "a milk–cream shadow shape",
-      wet: "a warmer note into the wet shadow for reflected light",
-      hard: "a hard window edge when matte",
     };
   }
   if (/orange|coral|peach/.test(h) || (hue >= 15 && hue < 45)) {
