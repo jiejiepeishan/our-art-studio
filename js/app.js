@@ -35,7 +35,7 @@ const SYNC_BUNDLE_VERSION = StudioData.SYNC_BUNDLE_VERSION;
 /** Soft ceiling so a kit doesn’t grow forever; wells are added/removed on the fly */
 const KIT_SLOT_MAX = 36;
 /** Bump with sw.js CACHE (+ index chip) when shipping UI/data */
-const APP_VERSION = "172";
+const APP_VERSION = "173";
 
 /** Resolve assets for GitHub project pages and local server */
 function appBasePath() {
@@ -915,7 +915,8 @@ function fillColorForm(c) {
     $("#add-form-hint").textContent =
       "Enter what’s on the tube or pan label. Saves on this device — great for new paints before they’re in the master list.";
     $("#color-form-submit").textContent = "Save color";
-    $("#color-form-cancel").hidden = true;
+    $("#color-form-cancel").hidden = false;
+    $("#color-form-cancel").textContent = "Cancel";
     updateFormSwatchPreview();
     return;
   }
@@ -952,6 +953,7 @@ function fillColorForm(c) {
   $("#color-form-submit").textContent = "Save changes";
   updateFormSwatchPreview();
   $("#color-form-cancel").hidden = false;
+  $("#color-form-cancel").textContent = "Cancel edit";
 }
 
 function normalizeHexForPicker(hex) {
@@ -5102,9 +5104,10 @@ function bindEvents() {
   });
   $("#color-form")?.addEventListener("submit", saveColorFromForm);
   $("#color-form-cancel")?.addEventListener("click", () => {
+    const wasEditing = !!state.editingColorId;
     fillColorForm(null);
     clearFormStatus();
-    switchTab("palette");
+    switchTab(wasEditing ? "palette" : "more");
   });
   $("#f-hex-picker")?.addEventListener("input", () => {
     if ($("#f-hex")) $("#f-hex").value = $("#f-hex-picker").value.toUpperCase();
